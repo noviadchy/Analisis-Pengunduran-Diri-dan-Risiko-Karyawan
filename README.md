@@ -60,21 +60,43 @@ pip install -r requirements.txt
 
 ## Cara Menjalankan Proyek
 
-### 1. Menjalankan Notebook (`notebook.ipynb`)
+### 1. Menjalankan Notebook (`notebook.ipynb`) di Google Colab
 
 Gunakan `notebook.ipynb` jika ingin mereproduksi proses dari awal (*EDA*, *preprocessing*, pelatihan model **Logistic Regression L2 `C=0.3`**, evaluasi **Test ROC-AUC `0,8291`**, serta ekspor ulang `employee_data_clean.csv` dan folder `model/`).
 
-* Buka repository di **VS Code** atau **Jupyter Lab / Jupyter Notebook**.
-* Pilih kernel Python dari `.venv` yang sudah dipasang dependensinya.
-* Jalankan seluruh sel secara berurutan (**Run All**) menggunakan input `employee_data.csv`.
+1. Buka [Google Colab](https://colab.research.google.com/), lalu buka `notebook.ipynb` (pilih tab **GitHub** atau **Upload** file dari komputermu).
+2. Buka ikon **Files** (ikon folder) di panel kiri Colab, lalu **upload dataset `employee_data.csv`** (pastikan berada di direktori `/content/` sejajar dengan *working directory* notebook).
+3. Klik menu **Runtime → Run all** *(atau tekan `Ctrl + F9`)* untuk menjalankan seluruh sel secara berurutan.
+4. Setelah selesai, unduh hasil ekspor **`employee_data_clean.csv`** dan folder **`model/`** (`attrition_model.joblib` & `model_metadata.json`) jika ingin dipakai di Looker Studio maupun `prediction.py` lokal.
 
-*(Catatan: pastikan `model/attrition_model.joblib` sudah ada di dalam folder `model/` sebelum menjalankan `prediction.py`.)*
+*(Catatan: jika ingin menjalankan secara lokal di VS Code/Jupyter, letakkan `employee_data.csv` satu folder dengan `notebook.ipynb` lalu klik **Run All**.)*
 
 ---
 
 ### 2. Menjalankan Prediksi Lokal (`prediction.py`)
 
-Skrip `prediction.py` menggunakan *path* relatif otomatis ke folder `model/` dan mendukung **2 mode penggunaan**:
+Skrip `prediction.py` secara otomatis mencari file model di folder `model/` menggunakan *path* relatif dan menyediakan **2 mode penggunaan**. Sebelum dijalankan, pastikan struktur folder sudah sesuai, yaitu berisi file `prediction.py`, `requirements.txt`, `employee_data.csv` (khusus untuk mode *batch*), serta folder `model/` yang berisi `attrition_model.joblib` dan `model_metadata.json`.
+
+#### Langkah Persiapan & Instalasi
+
+1. **Buka terminal di dalam folder proyek** (melalui **Terminal → New Terminal** di VS Code, atau arahkan manual di PowerShell/CMD/Terminal):
+
+```bash
+cd "path/ke/folder-proyek"
+```
+
+2. **Pasang library yang dibutuhkan:**
+
+* Jika menggunakan `requirements.txt`:
+  ```bash
+  pip install -r requirements.txt
+  ```
+* Jika belum ada `requirements.txt`:
+  ```bash
+  pip install pandas numpy scikit-learn joblib
+  ```
+
+*(Sebaiknya gunakan virtual environment yang sama dengan saat menyimpan `.joblib` agar versi `scikit-learn` dan `joblib` cocok.)*
 
 #### Mode A — Simulasi 2 Profil Karyawan Contoh
 
