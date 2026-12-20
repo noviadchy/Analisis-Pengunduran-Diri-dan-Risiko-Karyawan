@@ -2,7 +2,7 @@
 
 Repository ini berisi implementasi analisis *employee attrition*, pelatihan model *machine learning*, dashboard interaktif Looker Studio, serta skrip prediksi lokal (`prediction.py`) untuk studi kasus **Jaya Jaya Maju**.
 
-* **Dashboard Looker Studio:** [HR Employee Attrition & Risk Analytics Dashboard Jaya Jaya Maju](https://datastudio.google.com/reporting/a28b1309-838c-41ee-9c70-f7f69dda26d2)
+**Dashboard Looker Studio:** [HR Employee Attrition & Risk Analytics Dashboard Jaya Jaya Maju](https://datastudio.google.com/reporting/a28b1309-838c-41ee-9c70-f7f69dda26d2)
 
 ---
 
