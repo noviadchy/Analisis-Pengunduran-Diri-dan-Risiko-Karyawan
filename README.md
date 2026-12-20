@@ -164,6 +164,30 @@ Buka dashboard interaktif melalui tautan berikut (tidak perlu instalasi tambahan
 
 ---
 
-## Conclusion Singkat
+## Conclusion
 
 Dari **1.058 karyawan yang memiliki label**, tercatat sebanyak **179 karyawan keluar** dengan tingkat *attrition* sebesar **16,92%**. Beberapa faktor yang berkaitan dengan tingginya *attrition* antara lain lembur (**31,9%**), jabatan `Sales Representative` (**43,1%**) dan `Laboratory Technician` (**26,1%**), usia muda `18–25 tahun` (**38,0%**), gaji `≤$3k` (**28,7%**), serta tingkat keterlibatan kerja yang rendah (`JobInvolvement = 1`) (**40,0%**). Sementara itu, dari **412 karyawan yang belum memiliki label**, model memprediksi **52 karyawan berisiko tinggi (*High Risk*)** dan **74 karyawan berisiko sedang (*Medium Risk*)**. Hasil prediksi ini dapat digunakan HR sebagai dasar untuk menentukan prioritas pemantauan dan pencegahan *attrition* melalui dashboard Looker Studio.
+
+## Rekomendasi Action Items
+
+1. **Mengendalikan Lembur dan Menyeimbangkan Beban Kerja (Prioritas Utama)**
+   - Tetapkan batas lembur bulanan dan evaluasi pembagian pekerjaan, terutama pada posisi `Laboratory Technician`, `Sales Representative`, dan `Research Scientist`.
+   - Tinjau kembali insentif lembur, pengaturan jadwal kerja, serta kebutuhan jumlah anggota tim pada unit yang sering mengalami lembur. Langkah ini bertujuan mengurangi risiko karyawan keluar, terutama pada kelompok dengan `OverTime = Yes` yang memiliki tingkat *attrition* sebesar **31,9%**.
+
+2. **Mengevaluasi Gaji, Insentif, dan Pengembangan Karier**
+   - Bandingkan standar gaji dan insentif perusahaan dengan pasar kerja, khususnya untuk karyawan bergaji `≤$3k` dengan tingkat *attrition* **28,7%**, serta posisi `Sales Representative` (**43,1%**) dan `Laboratory Technician` (**26,1%**).
+   - Sediakan jalur promosi yang jelas dan pelatihan keterampilan (*upskilling*) agar karyawan memiliki kesempatan berkembang dan gambaran karier yang lebih baik di perusahaan.
+
+3. **Melakukan Pemantauan Karyawan Berdasarkan Skor Risiko (*Early-Warning Workflow*)**
+   - Prioritaskan pendekatan langsung melalui sesi diskusi (*stay interview* atau 1-on-1) kepada **52 karyawan dengan risiko tinggi (*High Risk*)**. Pemantauan dapat dimulai dari `EmployeeId` **949, 1364, 616, 1139, dan 1444** untuk mengetahui kendala kerja dan kebutuhan mereka.
+   - Pantau **74 karyawan dengan risiko sedang (*Medium Risk*)** secara berkala setiap tiga bulan melalui survei singkat (*pulse survey*) agar perubahan kondisi kerja dapat diketahui lebih awal.
+
+4. **Meningkatkan Pendampingan, Keterlibatan, dan Kenyamanan Kerja**
+   - Perkuat program pendampingan (*mentoring*) dan bimbingan karier bagi karyawan baru maupun karyawan junior, terutama kelompok usia `18–25 tahun` yang memiliki tingkat *attrition* sebesar **38,0%**.
+   - Pantau skor `JobInvolvement`, `EnvironmentSatisfaction`, dan `WorkLifeBalance` secara rutin. Jika skor berada pada tingkat `1–2`, manajer perlu mengevaluasi kondisi kerja dan mengambil langkah perbaikan agar masalah tidak berlarut-larut.
+
+5. **Mengintegrasikan Prediksi ke dalam Evaluasi HR secara Berkala**
+   - Jalankan ulang skrip `prediction.py --input <data_terbaru>.csv --output <hasil_terbaru>.csv` secara berkala, misalnya setiap tiga bulan, menggunakan data karyawan terbaru.
+   - Perbarui sumber data pada dashboard Looker Studio dengan hasil prediksi terbaru agar HR dapat memantau perubahan tingkat risiko dan menentukan prioritas program retensi berdasarkan kondisi terkini.
+
+**Catatan:** Angka persentase merupakan tingkat *attrition* historis pada masing-masing kelompok, bukan bukti bahwa faktor tersebut secara langsung menyebabkan karyawan keluar. Skor risiko model juga sebaiknya digunakan sebagai alat bantu pemantauan, bukan sebagai dasar tunggal pengambilan keputusan HR.
