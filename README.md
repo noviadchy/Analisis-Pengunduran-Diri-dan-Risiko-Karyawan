@@ -41,7 +41,7 @@ Ruang lingkup pekerjaan yang dilakukan untuk membantu menyelesaikan permasalahan
 
 **Sumber data:**
 
-Dataset yang digunakan berasal dari studi kasus proyek akhir **Jaya Jaya Maju** (disediakan langsung di dalam repository ini):
+Dataset yang digunakan berasal dari studi kasus proyek akhir **Jaya Jaya Maju** (disediakan langsung di dalam folder proyek ini):
 
 * `employee_data.csv` — dataset awal (**1.470 baris × 35 kolom**), terdiri atas **1.058 karyawan berlabel** (`879` bertahan / `0` dan `179` keluar / `1`) serta **412 karyawan tanpa label** (`Attrition` kosong).
 * `employee_data_clean.csv` — dataset hasil pembersihan dan pengayaan fitur dari `notebook.ipynb` (**1.470 baris × 44 kolom**) untuk sumber data Looker Studio.
@@ -53,16 +53,21 @@ Dataset yang digunakan berasal dari studi kasus proyek akhir **Jaya Jaya Maju** 
 | `employee_data_clean.csv` | Looker Studio | Sumber visualisasi dashboard (sudah memuat fitur & label risiko) |
 | `hasil_prediksi.csv` | Output lokal | Contoh hasil prediksi *batch* dari `prediction.py` |
 
-**Setup environment:**
+**Prasyarat & Instalasi (Setup Environment):**
 
-Pastikan **Python** (disarankan versi **3.10+**) dan **Git** sudah terpasang di komputermu.
-
-1. **Clone repository dan masuk ke folder proyek:**
+Pastikan **Python versi 3.11–3.14** sudah terpasang di komputermu (minimal **Python 3.11**, karena `numpy==2.4.6` tidak mendukung Python 3.10 ke bawah). Cek versi Python dengan menjalankan:
 
 ```bash
-git clone <URL-REPOSITORY-GITHUB>
-cd <nama-repo>
+python --version
 ```
+
+1. **Ekstrak berkas submission dan masuk ke folder proyek:**
+   * Ekstrak berkas ZIP submission ke lokasi pilihanmu (folder utama yang berisi `prediction.py`, `notebook.ipynb`, `requirements.txt`, `employee_data.csv`, dan folder `model/`).
+   * Buka folder hasil ekstraksi tersebut di **VS Code** (**File → Open Folder...**), lalu buka terminal terintegrasi melalui **Terminal → New Terminal** agar direktori aktif langsung berada di dalam folder proyek.
+   * Alternatif tanpa VS Code:
+     * **Windows:** buka folder hasil ekstraksi di File Explorer, klik *address bar*, ketik `powershell` (atau `cmd`), lalu tekan **Enter**.
+     * **macOS:** klik kanan folder hasil ekstraksi di Finder, lalu pilih **New Terminal at Folder**.
+     * **Linux:** klik kanan di dalam folder hasil ekstraksi, lalu pilih **Open in Terminal**.
 
 2. **Buat dan aktifkan virtual environment *(opsional, disarankan)*:**
 
@@ -85,9 +90,11 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-*(Library utama untuk menjalankan `prediction.py`: `pandas`, `numpy`, `scikit-learn`, dan `joblib`.)*
+Dependensi yang digunakan dalam proyek ini meliputi:
+* **Inferensi (`prediction.py`):** `pandas`, `numpy`, `scikit-learn`, dan `joblib`.
+* **Analisis & visualisasi (`notebook.ipynb`):** seluruh library di atas ditambah `scipy`, `matplotlib`, dan `seaborn`. *(Jika menjalankan `notebook.ipynb` secara lokal di luar Google Colab, pastikan `jupyter` atau ekstensi **Jupyter** di VS Code juga terpasang.)*
 
-#### Struktur Repository
+#### Struktur Folder Proyek
 
 ```text
 .
@@ -99,40 +106,33 @@ pip install -r requirements.txt
 ├── hasil_prediksi.csv              # Contoh output batch dari prediction.py (1.470 baris × 39 kolom)
 ├── notebook.ipynb                  # Eksplorasi data, modeling, evaluasi, dan ekspor artefak
 ├── prediction.py                   # Skrip inferensi lokal (simulasi & prediksi batch CSV)
-├── requirements.txt                # Daftar dependensi Python
+├── requirements.txt                # Daftar dependensi Python (inferensi & notebook)
 └── README.md                       # Dokumentasi proyek
 ```
 
-#### Menjalankan Notebook (`notebook.ipynb`) di Google Colab
+#### Menjalankan Notebook (`notebook.ipynb`)
 
 Gunakan `notebook.ipynb` jika ingin mereproduksi proses dari awal (*EDA*, *preprocessing*, pelatihan model **Logistic Regression L2 `C=0.3`**, evaluasi **Test ROC-AUC `0,8291`**, serta ekspor ulang `employee_data_clean.csv` dan folder `model/`).
 
-1. Buka [Google Colab](https://colab.research.google.com/), lalu buka `notebook.ipynb` (pilih tab **GitHub** atau **Upload** file dari komputermu).
-2. Buka ikon **Files** (ikon folder) di panel kiri Colab, lalu **upload dataset `employee_data.csv`** (pastikan berada di direktori `/content/` sejajar dengan *working directory* notebook).
-3. Klik menu **Runtime → Run all** *(atau tekan `Ctrl + F9`)* untuk menjalankan seluruh sel secara berurutan.
-4. Setelah selesai, unduh hasil ekspor **`employee_data_clean.csv`** dan folder **`model/`** (`attrition_model.joblib` & `model_metadata.json`) jika ingin dipakai di Looker Studio maupun `prediction.py` lokal.
-
-*(Catatan: jika ingin menjalankan secara lokal di VS Code/Jupyter, letakkan `employee_data.csv` satu folder dengan `notebook.ipynb` lalu klik **Run All**.)*
+* **Melalui Google Colab:**
+  1. Buka [Google Colab](https://colab.research.google.com/), lalu pilih tab **Upload** dan unggah `notebook.ipynb` dari folder hasil ekstraksi submission.
+  2. Buka ikon **Files** (ikon folder) di panel kiri Colab, lalu **upload dataset `employee_data.csv`** (pastikan berada di direktori `/content/` sejajar dengan *working directory* notebook).
+  3. Klik menu **Runtime → Run all** *(atau tekan `Ctrl + F9`)* untuk menjalankan seluruh sel secara berurutan.
+  4. Setelah selesai, unduh hasil ekspor **`employee_data_clean.csv`** dan folder **`model/`** (`attrition_model.joblib` & `model_metadata.json`) jika ingin dipakai di Looker Studio maupun `prediction.py` lokal.
+* **Secara lokal (VS Code / Jupyter):**
+  Pastikan virtual environment dengan seluruh paket dari `requirements.txt` sudah aktif dan file `employee_data.csv` berada satu folder dengan `notebook.ipynb`, lalu buka `notebook.ipynb` dan klik **Run All**.
 
 #### Menjalankan Prediksi Lokal (`prediction.py`)
 
-Skrip `prediction.py` secara otomatis mencari file model di folder `model/` menggunakan *path* relatif dan menyediakan **2 mode penggunaan**. Pastikan folder proyek berisi `prediction.py`, `requirements.txt`, `employee_data.csv` (khusus untuk mode *batch*), serta folder `model/` yang berisi `attrition_model.joblib` dan `model_metadata.json`.
+Skrip `prediction.py` secara otomatis mencari file model di folder `model/` menggunakan *path* relatif dan menyediakan **2 mode penggunaan**. Pastikan terminal sudah berada di folder hasil ekstraksi yang berisi `prediction.py`, `requirements.txt`, `employee_data.csv` (khusus mode *batch*), serta folder `model/` (`attrition_model.joblib` dan `model_metadata.json`).
 
-1. **Buka terminal di dalam folder proyek** (melalui **Terminal → New Terminal** di VS Code, atau arahkan manual di PowerShell/CMD/Terminal):
-
-```bash
-cd "path/ke/folder-proyek"
-```
-
-2. **Pastikan library sudah terpasang** *(lewati jika sudah menjalankan instalasi pada bagian Setup environment)*:
+1. **Pastikan virtual environment aktif dan dependensi sudah terpasang** *(lewati jika sudah menjalankan bagian Prasyarat & Instalasi)*:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-*(Jika belum memiliki file `requirements.txt`, jalankan `pip install pandas numpy scikit-learn joblib`. Gunakan virtual environment yang sama dengan saat menyimpan `.joblib` agar versi `scikit-learn` dan `joblib` cocok.)*
-
-3. **Mode A — Simulasi 2 Profil Karyawan Contoh:**
+2. **Mode A — Simulasi 2 Profil Karyawan Contoh:**
 
 ```bash
 python prediction.py
@@ -145,7 +145,7 @@ Output yang diharapkan:
 | `9001` | Sales | Sales Representative | Yes | `2400` | `0.9982` | `1` | `1` | `High Risk` |
 | `9002` | Research & Development | Research Scientist | No | `10200` | `0.0006` | `0` | `0` | `Low Risk` |
 
-4. **Mode B — Prediksi *Batch* dari File CSV:**
+3. **Mode B — Prediksi *Batch* dari File CSV:**
 
 Gunakan dataset awal **`employee_data.csv`** (bukan `employee_data_clean.csv`) sebagai input:
 
@@ -164,8 +164,9 @@ Hasil prediksi akan disimpan ke `hasil_prediksi.csv` (**1.470 baris × 39 kolom*
 
 #### Troubleshooting
 
-* **`python` tidak dikenali (Windows):** Ganti perintah dengan `py`, misalnya `py prediction.py`.
-* **`FileNotFoundError` pada `model/attrition_model.joblib`:** Pastikan folder `model/` berisi `attrition_model.joblib` dan `model_metadata.json`, atau jalankan ulang seluruh sel di `notebook.ipynb` untuk membuatnya kembali.
+* **`python` tidak dikenali (Windows):** Ganti perintah dengan `py`, misalnya `py --version` atau `py prediction.py`.
+* **Error instalasi `numpy==2.4.6` / `No matching distribution found`:** Periksa versi Python dengan `python --version`. Pastikan menggunakan **Python 3.11–3.14** (bukan Python 3.10 ke bawah). Jika menggunakan rilis terbaru `scipy` (`>=1.18`) atau `scikit-learn` (`>=1.10`), gunakan Python **3.12–3.14**.
+* **`FileNotFoundError` pada `model/attrition_model.joblib`:** Pastikan terminal dibuka dari folder utama hasil ekstraksi dan folder `model/` berisi `attrition_model.joblib` serta `model_metadata.json`, atau jalankan ulang seluruh sel di `notebook.ipynb` untuk membuatnya kembali.
 * **`ModuleNotFoundError`:** Pastikan virtual environment yang benar aktif, lalu jalankan `python -m pip install -r requirements.txt`.
 * **`InconsistentVersionWarning` (`scikit-learn`):** Samakan versi `scikit-learn` dan `joblib` di `requirements.txt` dengan versi saat menyimpan model di `notebook.ipynb`.
 
@@ -228,5 +229,5 @@ Dari **1.058 karyawan yang memiliki label**, tercatat sebanyak **179 karyawan ke
    - Pantau skor `JobInvolvement`, `EnvironmentSatisfaction`, dan `WorkLifeBalance` secara rutin. Jika skor berada pada tingkat `1–2`, manajer perlu mengevaluasi kondisi kerja dan mengambil langkah perbaikan agar masalah tidak berlarut-larut.
 
 5. **Mengintegrasikan Prediksi ke dalam Evaluasi HR secara Berkala**
-   - Jalankan ulang skrip `prediction.py --input <data_terbaru>.csv --output <hasil_terbaru>.csv` secara berkala, misalnya setiap tiga bulan, menggunakan data karyawan terbaru.
+   - Jalankan ulang skrip prediksi secara berkala (misalnya setiap tiga bulan) menggunakan data karyawan terbaru, contohnya `python prediction.py --input data_karyawan_terbaru.csv --output hasil_prediksi_terbaru.csv`.
    - Perbarui sumber data pada dashboard Looker Studio dengan hasil prediksi terbaru agar HR dapat memantau perubahan tingkat risiko dan menentukan prioritas program retensi berdasarkan kondisi terkini.
