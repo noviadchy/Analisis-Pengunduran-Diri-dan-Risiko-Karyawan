@@ -43,7 +43,7 @@ Ruang lingkup pekerjaan yang dilakukan untuk membantu menyelesaikan permasalahan
 
 Dataset yang digunakan berasal dari studi kasus proyek akhir **Jaya Jaya Maju** (disediakan langsung di dalam folder proyek ini):
 
-* `employee_data.csv` — dataset awal (**1.470 baris × 35 kolom**), terdiri atas **1.058 karyawan berlabel** (`879` bertahan / `0` dan `179` keluar / `1`) serta **412 karyawan tanpa label** (`Attrition` kosong).
+* `employee_data.csv` — dataset awal (**1.470 baris × 35 kolom**), terdiri atas **1.058 karyawan berlabel** (`879` bertahan dan `179` keluar) serta **412 karyawan tanpa label** (`Attrition` kosong).
 * `employee_data_clean.csv` — dataset hasil pembersihan dan pengayaan fitur dari `notebook.ipynb` (**1.470 baris × 44 kolom**) untuk sumber data Looker Studio.
 * `hasil_prediksi.csv` — contoh berkas output prediksi *batch* dari `prediction.py` (**1.470 baris × 39 kolom**).
 
@@ -62,29 +62,14 @@ python --version
 ```
 
 1. **Ekstrak berkas submission dan masuk ke folder proyek:**
-   * Ekstrak berkas ZIP submission ke lokasi pilihanmu (folder utama yang berisi `prediction.py`, `notebook.ipynb`, `requirements.txt`, `employee_data.csv`, dan folder `model/`).
+   * Ekstrak berkas ZIP submission ke lokasi pilihanmu (folder utama yang berisi `prediction.py`, `notebook.ipynb`, `requirements.txt`, `employee_data.csv`,  `employee_data.clean.csv`,  `hasil_prediksi.csv`,  `Link Dashboard.txt`,  `noviaaa-dashboard.jpg`,  `noviaaa-video.mp4`,  `README.md` dan folder `model/`).
    * Buka folder hasil ekstraksi tersebut di **VS Code** (**File → Open Folder...**), lalu buka terminal terintegrasi melalui **Terminal → New Terminal** agar direktori aktif langsung berada di dalam folder proyek.
    * Alternatif tanpa VS Code:
      * **Windows:** buka folder hasil ekstraksi di File Explorer, klik *address bar*, ketik `powershell` (atau `cmd`), lalu tekan **Enter**.
      * **macOS:** klik kanan folder hasil ekstraksi di Finder, lalu pilih **New Terminal at Folder**.
      * **Linux:** klik kanan di dalam folder hasil ekstraksi, lalu pilih **Open in Terminal**.
 
-2. **Buat dan aktifkan virtual environment *(opsional, disarankan)*:**
-
-```bash
-python -m venv .venv
-```
-
-* Windows (PowerShell):
-  ```powershell
-  .venv\Scripts\Activate.ps1
-  ```
-* macOS / Linux:
-  ```bash
-  source .venv/bin/activate
-  ```
-
-3. **Pasang seluruh dependensi:**
+2.  **Pasang seluruh dependensi:**
 
 ```bash
 pip install -r requirements.txt
@@ -103,8 +88,11 @@ Dependensi yang digunakan dalam proyek ini meliputi:
 │   └── model_metadata.json         # Metadata fitur, model, dan threshold
 ├── employee_data.csv               # Dataset awal (1.470 baris × 35 kolom) untuk notebook & prediction.py
 ├── employee_data_clean.csv         # Dataset bersih (1.470 baris × 44 kolom) untuk Looker Studio
-├── hasil_prediksi.csv              # Contoh output batch dari prediction.py (1.470 baris × 39 kolom)
+├── hasil_prediksi.csv              # Output batch dari prediction.py (1.470 baris × 39 kolom)
+├── Link Dashboard.txt              # Tautan akses dashboard Looker Studio
 ├── notebook.ipynb                  # Eksplorasi data, modeling, evaluasi, dan ekspor artefak
+├── noviaaa-dashboard.jpg           # Tangkapan layar dashboard Looker Studio
+├── noviaaa-video.mp4               # Video penjelasan dashboard dan kesimpulan proyek
 ├── prediction.py                   # Skrip inferensi lokal (simulasi & prediksi batch CSV)
 ├── requirements.txt                # Daftar dependensi Python (inferensi & notebook)
 └── README.md                       # Dokumentasi proyek
