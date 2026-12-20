@@ -1,28 +1,59 @@
-# Employee Attrition Prediction — Jaya Jaya Maju
+# Proyek Akhir: Menyelesaikan Permasalahan Perusahaan Jaya Jaya Maju
 
-Repository ini berisi implementasi analisis *employee attrition*, pelatihan model *machine learning*, dashboard interaktif Looker Studio, serta skrip prediksi lokal (`prediction.py`) untuk studi kasus **Jaya Jaya Maju**.
+## Business Understanding
 
----
+**Jaya Jaya Maju** adalah perusahaan multinasional yang telah berdiri sejak tahun 2000 dan memiliki lebih dari 1.000 karyawan yang tersebar di berbagai departemen, yaitu *Research & Development*, *Sales*, dan *Human Resources*.
 
-## Struktur Repository
+Dalam operasionalnya, departemen *Human Resources* (HR) menghadapi tantangan dalam mengelola dan mempertahankan karyawan. Tingkat keluarnya karyawan (*employee attrition*) di perusahaan tercatat masih tinggi, yaitu mencapai **16,92%** berdasarkan data historis karyawan berlabel (**179** dari **1.058** karyawan). Meskipun perusahaan telah memiliki data demografi, riwayat kerja, kompensasi, jam lembur, hingga tingkat kepuasan karyawan, departemen HR belum memiliki alat pemantauan visual maupun model prediktif untuk membaca pola *attrition* secara menyeluruh dan mengidentifikasi karyawan aktif yang berisiko mengundurkan diri lebih awal.
 
-```text
-.
-├── model/
-│   ├── attrition_model.joblib      # Pipeline model terlatih
-│   └── model_metadata.json         # Metadata fitur, model, dan threshold
-├── employee_data.csv               # Dataset awal (1.470 baris × 35 kolom) untuk notebook & prediction.py
-├── employee_data_clean.csv         # Dataset bersih (1.470 baris × 44 kolom) untuk Looker Studio
-├── hasil_prediksi.csv              # Contoh output batch dari prediction.py (1.470 baris × 39 kolom)
-├── notebook.ipynb                  # Eksplorasi data, modeling, evaluasi, dan ekspor artefak
-├── prediction.py                   # Skrip inferensi lokal (simulasi & prediksi batch CSV)
-├── requirements.txt                # Daftar dependensi Python
-└── README.md                       # Panduan penggunaan proyek
-```
+**Tujuan bisnis proyek ini** adalah membantu departemen HR untuk:
+1. Mengidentifikasi faktor-faktor utama yang berkaitan dengan tingginya tingkat *attrition* karyawan.
+2. Menyediakan dashboard pemantauan interaktif agar tren dan segmen berisiko tinggi dapat dievaluasi dengan cepat.
+3. Membangun sistem prediksi berbasis *machine learning* sebagai deteksi dini (*early-warning system*) terhadap karyawan yang berpotensi keluar, sehingga program retensi dapat dilakukan secara tepat sasaran dan proaktif.
 
----
+### Permasalahan Bisnis
 
-## Prasyarat & Instalasi
+Permasalahan bisnis utama yang perlu diselesaikan dalam proyek ini meliputi:
+
+1. **Tingginya tingkat *attrition* karyawan** yang tercatat sebesar **16,92%** pada data historis berlabel sehingga perlu segera ditekan agar stabilitas tenaga kerja tetap terjaga.
+2. **Belum terpetakannya faktor utama yang berkaitan dengan keputusan karyawan keluar**, seperti beban lembur, perbedaan jabatan, kelompok usia, tingkat pendapatan, serta tingkat kepuasan dan keterlibatan kerja.
+3. **Belum tersedianya dashboard bisnis terpusat** yang memudahkan departemen HR dalam memantau metrik dan distribusi risiko *attrition* dari berbagai sudut pandang secara interaktif.
+4. **Belum adanya mekanisme deteksi dini** untuk memetakan karyawan yang belum memiliki label status *attrition* sehingga HR kesulitan menentukan prioritas retensi.
+
+**Dampak apabila permasalahan terus berlanjut:**
+* **Peningkatan biaya operasional HR:** perusahaan harus berulang kali mengeluarkan biaya rekrutmen, seleksi, *onboarding*, dan pelatihan untuk menggantikan karyawan yang keluar.
+* **Gangguan produktivitas dan kontinuitas kerja:** kekosongan posisi dan masa adaptasi karyawan baru dapat memperlambat pencapaian target tim dan menurunkan efisiensi operasional.
+* **Kehilangan talenta dan pengetahuan internal:** keluarnya karyawan berpengalaman berisiko menghilangkan keahlian teknis maupun *institutional knowledge* penting bagi perusahaan.
+* **Efek domino beban kerja:** beban kerja dari posisi yang kosong berpotensi dialihkan ke karyawan yang bertahan, memicu kelelahan (*burnout*) dan meningkatkan risiko *attrition* lanjutan.
+
+### Cakupan Proyek
+
+Ruang lingkup pekerjaan yang dilakukan untuk membantu menyelesaikan permasalahan bisnis tersebut mencakup:
+
+1. **Persiapan dan Pembersihan Data:** audit kualitas data, penanganan data tanpa label, serta pembuatan fitur turunan pendukung analisis dan visualisasi (`employee_data.csv` menjadi `employee_data_clean.csv`).
+2. **Analisis Data Eksploratif (EDA):** analisis distribusi dan pola *attrition* historis berdasarkan jabatan, status lembur, departemen, status pernikahan, kelompok usia, pendapatan bulanan, serta indikator kepuasan dan keterlibatan kerja.
+3. **Pemodelan dan Evaluasi *Machine Learning*:** pelatihan model prediksi *attrition* menggunakan **Logistic Regression (regularisasi L2, `C=0.3`)**, evaluasi performa (**Test ROC-AUC `0,8291`**), penentuan ambang batas *early-warning* (`0,20`), segmentasi `Risk_Tier`, serta ekspor artefak model (`model/`).
+4. **Pembuatan *Business Dashboard*:** pengembangan dashboard analitik interaktif menggunakan Looker Studio untuk memantau kinerja historis sekaligus daftar prioritas karyawan berisiko tinggi.
+5. **Pengembangan Skrip Inferensi Lokal (`prediction.py`):** penyediaan skrip prediksi berbasis CLI yang mendukung simulasi profil karyawan baru maupun prediksi *batch* dari file CSV mentah.
+6. **Perumusan Kesimpulan dan Rekomendasi:** penyusunan temuan utama dan *action items* konkret yang dapat ditindaklanjuti oleh departemen HR.
+
+### Persiapan
+
+**Sumber data:**
+
+Dataset yang digunakan berasal dari studi kasus proyek akhir **Jaya Jaya Maju** (disediakan langsung di dalam repository ini):
+
+* `employee_data.csv` — dataset awal (**1.470 baris × 35 kolom**), terdiri atas **1.058 karyawan berlabel** (`879` bertahan / `0` dan `179` keluar / `1`) serta **412 karyawan tanpa label** (`Attrition` kosong).
+* `employee_data_clean.csv` — dataset hasil pembersihan dan pengayaan fitur dari `notebook.ipynb` (**1.470 baris × 44 kolom**) untuk sumber data Looker Studio.
+* `hasil_prediksi.csv` — contoh berkas output prediksi *batch* dari `prediction.py` (**1.470 baris × 39 kolom**).
+
+| File Dataset | Digunakan di | Fungsi |
+| :--- | :--- | :--- |
+| `employee_data.csv` | `notebook.ipynb` & `prediction.py --input` | Input data mentah untuk pelatihan dan inferensi |
+| `employee_data_clean.csv` | Looker Studio | Sumber visualisasi dashboard (sudah memuat fitur & label risiko) |
+| `hasil_prediksi.csv` | Output lokal | Contoh hasil prediksi *batch* dari `prediction.py` |
+
+**Setup environment:**
 
 Pastikan **Python** (disarankan versi **3.10+**) dan **Git** sudah terpasang di komputermu.
 
@@ -56,11 +87,23 @@ pip install -r requirements.txt
 
 *(Library utama untuk menjalankan `prediction.py`: `pandas`, `numpy`, `scikit-learn`, dan `joblib`.)*
 
----
+#### Struktur Repository
 
-## Cara Menjalankan Proyek
+```text
+.
+├── model/
+│   ├── attrition_model.joblib      # Pipeline model terlatih
+│   └── model_metadata.json         # Metadata fitur, model, dan threshold
+├── employee_data.csv               # Dataset awal (1.470 baris × 35 kolom) untuk notebook & prediction.py
+├── employee_data_clean.csv         # Dataset bersih (1.470 baris × 44 kolom) untuk Looker Studio
+├── hasil_prediksi.csv              # Contoh output batch dari prediction.py (1.470 baris × 39 kolom)
+├── notebook.ipynb                  # Eksplorasi data, modeling, evaluasi, dan ekspor artefak
+├── prediction.py                   # Skrip inferensi lokal (simulasi & prediksi batch CSV)
+├── requirements.txt                # Daftar dependensi Python
+└── README.md                       # Dokumentasi proyek
+```
 
-### 1. Menjalankan Notebook (`notebook.ipynb`) di Google Colab
+#### Menjalankan Notebook (`notebook.ipynb`) di Google Colab
 
 Gunakan `notebook.ipynb` jika ingin mereproduksi proses dari awal (*EDA*, *preprocessing*, pelatihan model **Logistic Regression L2 `C=0.3`**, evaluasi **Test ROC-AUC `0,8291`**, serta ekspor ulang `employee_data_clean.csv` dan folder `model/`).
 
@@ -71,13 +114,9 @@ Gunakan `notebook.ipynb` jika ingin mereproduksi proses dari awal (*EDA*, *prepr
 
 *(Catatan: jika ingin menjalankan secara lokal di VS Code/Jupyter, letakkan `employee_data.csv` satu folder dengan `notebook.ipynb` lalu klik **Run All**.)*
 
----
+#### Menjalankan Prediksi Lokal (`prediction.py`)
 
-### 2. Menjalankan Prediksi Lokal (`prediction.py`)
-
-Skrip `prediction.py` secara otomatis mencari file model di folder `model/` menggunakan *path* relatif dan menyediakan **2 mode penggunaan**. Sebelum dijalankan, pastikan struktur folder sudah sesuai, yaitu berisi file `prediction.py`, `requirements.txt`, `employee_data.csv` (khusus untuk mode *batch*), serta folder `model/` yang berisi `attrition_model.joblib` dan `model_metadata.json`.
-
-#### Langkah Persiapan & Instalasi
+Skrip `prediction.py` secara otomatis mencari file model di folder `model/` menggunakan *path* relatif dan menyediakan **2 mode penggunaan**. Pastikan folder proyek berisi `prediction.py`, `requirements.txt`, `employee_data.csv` (khusus untuk mode *batch*), serta folder `model/` yang berisi `attrition_model.joblib` dan `model_metadata.json`.
 
 1. **Buka terminal di dalam folder proyek** (melalui **Terminal → New Terminal** di VS Code, atau arahkan manual di PowerShell/CMD/Terminal):
 
@@ -85,20 +124,15 @@ Skrip `prediction.py` secara otomatis mencari file model di folder `model/` meng
 cd "path/ke/folder-proyek"
 ```
 
-2. **Pasang library yang dibutuhkan:**
+2. **Pastikan library sudah terpasang** *(lewati jika sudah menjalankan instalasi pada bagian Setup environment)*:
 
-* Jika menggunakan `requirements.txt`:
-  ```bash
-  pip install -r requirements.txt
-  ```
-* Jika belum ada `requirements.txt`:
-  ```bash
-  pip install pandas numpy scikit-learn joblib
-  ```
+```bash
+pip install -r requirements.txt
+```
 
-*(Sebaiknya gunakan virtual environment yang sama dengan saat menyimpan `.joblib` agar versi `scikit-learn` dan `joblib` cocok.)*
+*(Jika belum memiliki file `requirements.txt`, jalankan `pip install pandas numpy scikit-learn joblib`. Gunakan virtual environment yang sama dengan saat menyimpan `.joblib` agar versi `scikit-learn` dan `joblib` cocok.)*
 
-#### Mode A — Simulasi 2 Profil Karyawan Contoh
+3. **Mode A — Simulasi 2 Profil Karyawan Contoh:**
 
 ```bash
 python prediction.py
@@ -111,7 +145,7 @@ Output yang diharapkan:
 | `9001` | Sales | Sales Representative | Yes | `2400` | `0.9982` | `1` | `1` | `High Risk` |
 | `9002` | Research & Development | Research Scientist | No | `10200` | `0.0006` | `0` | `0` | `Low Risk` |
 
-#### Mode B — Prediksi Batch dari File CSV
+4. **Mode B — Prediksi *Batch* dari File CSV:**
 
 Gunakan dataset awal **`employee_data.csv`** (bukan `employee_data_clean.csv`) sebagai input:
 
@@ -128,34 +162,7 @@ Hasil prediksi akan disimpan ke `hasil_prediksi.csv` (**1.470 baris × 39 kolom*
 | `Predicted_Attrition_EarlyWarn` | `1` jika probabilitas `>= 0,20` (*early-warning*), selain itu `0` |
 | `Risk_Tier` | `Low Risk` (`< 0,20`), `Medium Risk` (`0,20 – < 0,40`), `High Risk` (`>= 0,40`) |
 
----
-
-### 3. Mengakses Dashboard Looker Studio
-
-Buka dashboard interaktif melalui tautan berikut (tidak perlu instalasi tambahan):
-
-👉 **https://datastudio.google.com/reporting/a28b1309-838c-41ee-9c70-f7f69dda26d2**
-
-* **Sumber data:** `employee_data_clean.csv`
-* **Filter yang tersedia:** `Department`, `Job Role`, `Overtime`, `Marital Status`, `Age Group`, dan `Risk Tier`.
-* **Catatan pembacaan angka:**
-  * KPI **Historical Attrition Rate (`16,9%`)** & grafik faktor historis dihitung dari **1.058 karyawan berlabel** (`F_Labeled`).
-  * KPI **Overtime Attrition (`31,9%`)** menunjukkan rasio keluar di antara pekerja lembur (`98 / 307`), sedangkan grafik donat **Attrition by Overtime (`54,7%` vs `45,3%`)** menunjukkan proporsi lembur di antara **179 karyawan yang keluar** (`F_Leave`).
-  * Distribusi risiko (**High Risk `52`**, **Medium Risk `74`**, **Low Risk `286`**) serta tabel prioritas teratas (`EmployeeId` `949`, `1364`, `616`, `1139`, `1444`) dihitung dari **412 karyawan tanpa label** (`F_Unlabeled`).
-
----
-
-## Penggunaan Dataset
-
-| File Dataset | Digunakan di | Fungsi |
-| :--- | :--- | :--- |
-| `employee_data.csv` | `notebook.ipynb` & `prediction.py --input` | Input data mentah untuk pelatihan dan inferensi |
-| `employee_data_clean.csv` | Looker Studio | Sumber visualisasi dashboard (sudah memuat fitur & label risiko) |
-| `hasil_prediksi.csv` | Output lokal | Contoh hasil prediksi batch dari `prediction.py` |
-
----
-
-## Troubleshooting
+#### Troubleshooting
 
 * **`python` tidak dikenali (Windows):** Ganti perintah dengan `py`, misalnya `py prediction.py`.
 * **`FileNotFoundError` pada `model/attrition_model.joblib`:** Pastikan folder `model/` berisi `attrition_model.joblib` dan `model_metadata.json`, atau jalankan ulang seluruh sel di `notebook.ipynb` untuk membuatnya kembali.
@@ -164,11 +171,45 @@ Buka dashboard interaktif melalui tautan berikut (tidak perlu instalasi tambahan
 
 ---
 
+## Business Dashboard
+
+Dashboard interaktif **HR Employee Attrition & Risk Analytics Dashboard Jaya Jaya Maju** dibangun menggunakan **Looker Studio** dengan sumber data **`employee_data_clean.csv`** untuk membantu departemen HR memantau tingkat *attrition* historis sekaligus menindaklanjuti daftar prioritas karyawan berisiko tinggi secara visual dan cepat.
+
+* **Tautan akses dashboard:** [https://datastudio.google.com/reporting/a28b1309-838c-41ee-9c70-f7f69dda26d2](https://datastudio.google.com/reporting/a28b1309-838c-41ee-9c70-f7f69dda26d2)
+* **Filter interaktif:** `Department`, `Job Role`, `Overtime`, `Marital Status`, `Age Group`, dan `Risk Tier`.
+
+### Ringkasan Komponen Visualisasi
+
+| Bagian Dashboard | Deskripsi Visualisasi | Nilai Acuan (Tanpa Filter) |
+| :--- | :--- | :--- |
+| **KPI Scorecard** | Total Employees, Historical Attrition Rate, Overtime Attrition, High Risk Employees, dan Medium Risk Employees | `1.470` · `16,9%` · `31,9%` · `52` · `74` |
+| **Attrition Rate by Job Role (%)** | Diagram batang horizontal untuk 9 jabatan (`F_Labeled`) | Tertinggi `Sales Representative` (`43,1%`), terendah `Research Director` (`3,2%`) |
+| **Attrition by Overtime** | Diagram donat komposisi `179` karyawan yang keluar (`F_Leave`) | `Yes`: `54,7%` (`98`) · `No`: `45,3%` (`81`) |
+| **Attrition Rate by Key Segments (%)** | Diagram kolom `Age Group` dan `Monthly Income` (masing-masing 5 segmen) | Usia `18–25`: `38,0%` vs `36–45`: `11,0%` · Gaji `≤$3k`: `28,7%` vs `>$12k`: `6,7%` |
+| **Predictive Risk Tiers** | Batang bertumpuk 100% distribusi risiko pada `412` karyawan tanpa label (`F_Unlabeled`) | `Low Risk`: `286` (`69,4%`) · `Medium Risk`: `74` (`18,0%`) · `High Risk`: `52` (`12,6%`) |
+| **Attrition Rate by Satisfaction Level (%)** | 4 diagram kolom skala `1–4` (`WorkLifeBalance`, `EnvironmentSatisfaction`, `JobSatisfaction`, `JobInvolvement`) | Lonjakan tajam pada level `1` (tertinggi `JobInvolvement = 1`: `40,0%`) |
+| **Employees with the Highest Attrition Risk** | Tabel prioritas karyawan tanpa label berdasarkan probabilitas risiko tertinggi | Teratas: `EmployeeId` **`949`** (`95,38%`), **`1364`** (`89,49%`), **`616`** (`84,72%`), **`1139`** (`82,87%`), **`1444`** (`82,60%`) |
+
+**Catatan pembacaan angka:**
+* KPI **Historical Attrition Rate (`16,9%`)** dan seluruh grafik faktor historis dihitung dari **1.058 karyawan berlabel** (`F_Labeled`).
+* KPI **Overtime Attrition (`31,9%`)** menunjukkan rasio karyawan yang keluar di antara seluruh pekerja lembur (`98 / 307`), sedangkan grafik donat **Attrition by Overtime (`54,7%` vs `45,3%`)** menunjukkan proporsi pekerja lembur di antara **179 karyawan yang keluar** (`F_Leave`).
+* Distribusi risiko (**High Risk `52`**, **Medium Risk `74`**, **Low Risk `286`**) dan tabel prioritas teratas dihitung dari **412 karyawan tanpa label** (`F_Unlabeled`).
+
+---
+
 ## Conclusion
 
-Dari **1.058 karyawan yang memiliki label**, tercatat sebanyak **179 karyawan keluar** dengan tingkat *attrition* sebesar **16,92%**. Beberapa faktor yang berkaitan dengan tingginya *attrition* antara lain lembur (**31,9%**), jabatan `Sales Representative` (**43,1%**) dan `Laboratory Technician` (**26,1%**), usia muda `18–25 tahun` (**38,0%**), gaji `≤$3k` (**28,7%**), serta tingkat keterlibatan kerja yang rendah (`JobInvolvement = 1`) (**40,0%**). Sementara itu, dari **412 karyawan yang belum memiliki label**, model memprediksi **52 karyawan berisiko tinggi (*High Risk*)** dan **74 karyawan berisiko sedang (*Medium Risk*)**. Hasil prediksi ini dapat digunakan HR sebagai dasar untuk menentukan prioritas pemantauan dan pencegahan *attrition* melalui dashboard Looker Studio.
+Dari **1.058 karyawan yang memiliki label**, tercatat sebanyak **179 karyawan keluar** dengan tingkat *attrition* sebesar **16,92%**. Berdasarkan hasil eksplorasi data dan visualisasi dashboard, beberapa faktor utama yang berkaitan dengan tingginya *attrition* di Jaya Jaya Maju adalah:
 
-## Rekomendasi Action Items
+1. **Lembur (*OverTime*):** Karyawan yang bekerja lembur memiliki tingkat *attrition* sebesar **31,9%** (`98 / 307`), hampir tiga kali lipat dibandingkan karyawan yang tidak lembur (**10,8%**, `81 / 751`), serta menyumbang **54,7%** dari total karyawan yang keluar.
+2. **Jabatan Kerja (*Job Role*):** Tingkat *attrition* tertinggi terkonsentrasi pada **`Sales Representative` (43,1%)**, **`Laboratory Technician` (26,1%)**, dan **`Human Resources` (20,0%)**, sementara posisi seperti `Research Director` hanya sebesar **3,2%**.
+3. **Usia dan Pendapatan (*Key Segments*):** Karyawan usia muda **`18–25 tahun` (38,0%)** dan berpendapatan **`≤$3k` (28,7%)** menunjukkan kecenderungan keluar yang jauh lebih tinggi dibandingkan usia `36–45 tahun` (**11,0%**) maupun kelompok gaji `>$12k` (**6,7%**).
+4. **Keterlibatan dan Kepuasan Kerja:** Skor terendah (level `1`) mencatat *attrition* jauh di atas rata-rata perusahaan di keempat indikator, dengan angka tertinggi pada **`JobInvolvement = 1` (40,0%)**, diikuti `WorkLifeBalance = 1` (**32,1%**), `EnvironmentSatisfaction = 1` (**27,3%**), dan `JobSatisfaction = 1` (**22,4%**).
+5. **Hasil Prediksi Deteksi Dini:** Dari **412 karyawan yang belum memiliki label**, model memprediksi **52 karyawan berisiko tinggi (*High Risk*)**, **74 karyawan berisiko sedang (*Medium Risk*)**, dan **286 karyawan berisiko rendah (*Low Risk*)**. Sebanyak **34 dari 52 karyawan *High Risk* (65,4%)** tercatat bekerja lembur, dan sebagian besar berada di departemen *Research & Development* (**29**) serta *Sales* (**21**). Hasil ini dapat langsung digunakan HR sebagai dasar penentuan prioritas pemantauan dan pencegahan *attrition* melalui dashboard Looker Studio.
+
+**Catatan:** Angka persentase merupakan tingkat *attrition* historis pada masing-masing kelompok, bukan bukti bahwa faktor tersebut secara langsung menyebabkan karyawan keluar. Skor risiko model juga sebaiknya digunakan sebagai alat bantu pemantauan, bukan sebagai dasar tunggal pengambilan keputusan HR.
+
+### Rekomendasi Action Items
 
 1. **Mengendalikan Lembur dan Menyeimbangkan Beban Kerja (Prioritas Utama)**
    - Tetapkan batas lembur bulanan dan evaluasi pembagian pekerjaan, terutama pada posisi `Laboratory Technician`, `Sales Representative`, dan `Research Scientist`.
@@ -189,5 +230,3 @@ Dari **1.058 karyawan yang memiliki label**, tercatat sebanyak **179 karyawan ke
 5. **Mengintegrasikan Prediksi ke dalam Evaluasi HR secara Berkala**
    - Jalankan ulang skrip `prediction.py --input <data_terbaru>.csv --output <hasil_terbaru>.csv` secara berkala, misalnya setiap tiga bulan, menggunakan data karyawan terbaru.
    - Perbarui sumber data pada dashboard Looker Studio dengan hasil prediksi terbaru agar HR dapat memantau perubahan tingkat risiko dan menentukan prioritas program retensi berdasarkan kondisi terkini.
-
-**Catatan:** Angka persentase merupakan tingkat *attrition* historis pada masing-masing kelompok, bukan bukti bahwa faktor tersebut secara langsung menyebabkan karyawan keluar. Skor risiko model juga sebaiknya digunakan sebagai alat bantu pemantauan, bukan sebagai dasar tunggal pengambilan keputusan HR.
