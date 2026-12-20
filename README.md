@@ -2,8 +2,6 @@
 
 Repository ini berisi implementasi analisis *employee attrition*, pelatihan model *machine learning*, dashboard interaktif Looker Studio, serta skrip prediksi lokal (`prediction.py`) untuk studi kasus **Jaya Jaya Maju**.
 
-**Dashboard Looker Studio:** [HR Employee Attrition & Risk Analytics Dashboard Jaya Jaya Maju](https://datastudio.google.com/reporting/a28b1309-838c-41ee-9c70-f7f69dda26d2)
-
 ---
 
 ## Struktur Repository
@@ -125,7 +123,7 @@ Buka dashboard interaktif melalui tautan berikut (tidak perlu instalasi tambahan
 
 ---
 
-## Ringkasan Cepat Penggunaan Dataset
+## Penggunaan Dataset
 
 | File Dataset | Digunakan di | Fungsi |
 | :--- | :--- | :--- |
@@ -146,4 +144,4 @@ Buka dashboard interaktif melalui tautan berikut (tidak perlu instalasi tambahan
 
 ## Conclusion Singkat
 
-Dari **1.058 karyawan berlabel**, tingkat *attrition* historis berada di angka **16,92%** (`179` keluar), dengan pendorong utama berupa lembur (**`31,9%`**), jabatan operasional seperti `Sales Representative` (**`43,1%`**) dan `Laboratory Technician` (**`26,1%`**), kelompok usia muda `18–25` (**`38,0%`**), gaji `≤$3k` (**`28,7%`**), serta tingkat kepuasan dan keterlibatan kerja rendah (`JobInvolvement = 1`: **`40,0%`**). Pada **412 karyawan tanpa label**, model mengidentifikasi **`52` karyawan `High Risk`** dan **`74` karyawan `Medium Risk`** yang dapat langsung dipantau melalui dashboard Looker Studio.
+Dari **1.058 karyawan yang memiliki label**, tercatat sebanyak **179 karyawan keluar** dengan tingkat *attrition* sebesar **16,92%**. Beberapa faktor yang berkaitan dengan tingginya *attrition* antara lain lembur (**31,9%**), jabatan `Sales Representative` (**43,1%**) dan `Laboratory Technician` (**26,1%**), usia muda `18–25 tahun` (**38,0%**), gaji `≤$3k` (**28,7%**), serta tingkat keterlibatan kerja yang rendah (`JobInvolvement = 1`) (**40,0%**). Sementara itu, dari **412 karyawan yang belum memiliki label**, model memprediksi **52 karyawan berisiko tinggi (*High Risk*)** dan **74 karyawan berisiko sedang (*Medium Risk*)**. Hasil prediksi ini dapat digunakan HR sebagai dasar untuk menentukan prioritas pemantauan dan pencegahan *attrition* melalui dashboard Looker Studio.
